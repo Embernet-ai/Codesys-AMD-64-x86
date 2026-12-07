@@ -103,6 +103,20 @@ jobs:
           for c in charts/*/Chart.yaml; do
             helm package "$(dirname "$c")" -d .deploy
           done
+          # A published version is never rewritten. helm package is not byte for byte repeatable, and the store signs a chart by the SHA-256 of its
+          # archive, so an archive shipped again has a new hash and no signature (the install answers "waiting for its signature" on the next sweep).
+          # Put the live bytes back over the new copy of anything the live index lists; a new version is not listed and ships as built.
+          if curl -fsSL "https://embernet-ai.github.io/Codesys-AMD-64-x86/index.yaml" -o "${RUNNER_TEMP:-/tmp}/live-index-keep.yaml"; then
+            for f in .deploy/*.tgz; do
+              [ -e "$f" ] || continue
+              b=$(basename "$f")
+              if grep -q "/$b\$" "${RUNNER_TEMP:-/tmp}/live-index-keep.yaml" && curl -fsSL "https://embernet-ai.github.io/Codesys-AMD-64-x86/$b" -o "$f.live"; then
+                mv "$f.live" "$f"
+                echo "already published, keeping the live bytes: $b"
+              fi
+              rm -f "$f.live"
+            done
+          fi
 
       # Still NOT `helm repo index --merge`. Merging trusts the old index, which
       # is how stale codesys-pod versions and dead codesys-control-sl 1.0.x
