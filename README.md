@@ -43,4 +43,4 @@ helm install my-codesys codesys-control-sl/codesys-control-sl --set persistence.
 
 ## License
 
-This Helm Chart is open source. The CODESYS Runtime provided by the installer is subject to the CODESYS End User License Agreement (EULA).
+The chart and packaging code are under the EmberNet Source License Agreement 1.0, see [LICENSE](LICENSE). The CODESYS runtime that the installer fetches stays under the CODESYS End User License Agreement. See [NOTICE](NOTICE).
