@@ -2,7 +2,7 @@
 # CODESYS Control SL Runtime — prebuilt container image (AMD64)
 # =============================================================================
 # Bakes the codesyscontrol .deb + a codemeter-lite equivs shim into a
-# debian:bookworm-slim base. Designed to replace the install-at-pod-start
+# debian:trixie-slim base. Designed to replace the install-at-pod-start
 # pattern in charts/codesys-pod/templates/deployment.yaml so pod starts
 # go from ~90s (download + unzip + dpkg + deps) down to ~3s (pull cached
 # image + exec).
@@ -12,7 +12,7 @@
 # builds this file any more; the image the chart runs is built in
 # Embernet-ai/codesys-packages.
 # =============================================================================
-ARG BASE_IMAGE=debian:bookworm-slim
+ARG BASE_IMAGE=debian:trixie-slim
 FROM ${BASE_IMAGE} AS build
 
 ARG CODESYS_PACKAGE_URL=https://github.com/Embernet-ai/codesys-linux-x86/releases/download/v4.20.0.0/CODESYS.Control.for.Linux.SL.4.20.0.0.package
